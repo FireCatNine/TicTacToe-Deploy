@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+html {
+    overflow: hidden;
+    background-color: black;
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    height: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    height: min(80vh, 45vw);
+    width: auto;
+    aspect-ratio: 1/1;
+    gap: 1%;
+    background-color: rgb(255, 255, 255);
+    user-select: none;
+}
+
+.cell {
+    background-color: black;
+    height: auto;
+    aspect-ratio: 1/1;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cell img {
+    user-select: none;
+    max-width: 80%;
+    max-height: 80%;
+}
+
+#settings {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    bottom: 0;
+    z-index: 1000;
+}
+
+#settings button {
+    background-color: black;
+    color: white;
+    height: 2rem;
+    width: 8rem;
+    font-family: Inter, sans-serif;
+    border: none;
+    margin: 20px 40px;
+    border-radius: 6px;
+    border: 1px solid white;
+}
+
+#settings button:hover {
+    background-color: rgb(20, 20, 20);
+}
+    
+.score {
+    position: fixed;
+    top: 25vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    user-select: none;
+}
+
+#scorep1 {
+    left: 8vw;
+}
+
+#scorep2 {
+    right: 8vw;
+}
+
+.name {
+    font-family: Inter, sans-serif;
+    font-size: clamp(30px, 4vw, 60px);
+    margin: 0
+}
+
+.points {
+    font-family: Inter, sans-serif;
+    font-size: clamp(40px, 8vw, 100px);
+    margin: 0;
+    margin-top: 2rem;
+}
+
+#restartDiv {
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+}
+
+#botDiv {
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+}
+
+.hidden {
+    display: none;
+    pointer-events: none;
+}
+
+@media (width < 800px) {
+    #game {
+        height: min(90vw, 55vh);
+    }
+
+    .score {
+        top: 5vh;
+    }
+
+    #scorep1 {
+        left: 5vw;
+    }
+
+    #scorep2 {
+        right: 5vw;
+    }
+}
